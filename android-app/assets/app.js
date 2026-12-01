@@ -28,6 +28,30 @@ if (OVERLAY) {
   document.getElementById('badge').style.display = 'none';
 }
 
+// ---- daily reset at 3:30 AM: all timers restart from full duration ----
+const RESET_HOUR = 3, RESET_MIN = 30;
+let lastResetDay = null;
+function dailyResetCheck() {
+  const now = new Date();
+  const key = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+  if (key === lastResetDay) return;
+  const resetAt = new Date(now);
+  resetAt.setHours(RESET_HOUR, RESET_MIN, 0, 0);
+  // reached/passed 3:30 AM today and not yet reset today
+  if (now.getTime() >= resetAt.getTime()) {
+    lastResetDay = key;
+    timers.forEach(t => {
+      t.remaining = t.secs;
+      if (t.running) t.endAt = Date.now() + t.secs * 1000;
+      paint(t);
+    });
+    beep();
+    if ('vibrate' in navigator) navigator.vibrate([100, 50, 100]);
+    if (!OVERLAY) HINT.textContent = 'Reset at 3:30 AM - timers restarted';
+  }
+}
+setInterval(dailyResetCheck, 60000); // check every minute
+
 const timers = PRESETS.map(p => ({
   ...p,
   remaining: p.secs,

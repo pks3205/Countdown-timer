@@ -90,8 +90,8 @@ public class OverlayService extends Service {
         });
 
         params.gravity = Gravity.TOP | Gravity.START;
-        params.x = 20;
-        params.y = 200;
+        params.x = 8;
+        params.y = 8;
 
         windowManager.addView(overlayRoot, params);
     }
