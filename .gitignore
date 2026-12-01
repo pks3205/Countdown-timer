@@ -1,0 +1,7 @@
+# build intermediates
+android-app/.build/
+android-app/dist/*.idsig
+
+# python
+__pycache__/
+*.pyc

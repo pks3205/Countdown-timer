@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0d1117">
+  <title>Timer Widget</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="widget">
+    <header class="widget-header">
+      <span class="dot" id="statusDot"></span>
+      <h1>COUNTDOWN</h1>
+    </header>
+
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="time-display">
+        <span id="time">00:00</span>
+        <small id="mode">READY</small>
+      </div>
+    </div>
+
+    <div class="presets">
+      <button class="preset" data-secs="60">1<span>MIN</span></button>
+      <button class="preset" data-secs="900">15<span>MIN</span></button>
+      <button class="preset" data-secs="3600">1<span>HR</span></button>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="startBtn">START</button>
+      <button class="btn" id="resetBtn">RESET</button>
+    </div>
+
+    <p class="hint" id="hint">Pick a preset, hit START</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
