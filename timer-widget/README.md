@@ -1,18 +1,21 @@
 # Timer Widget
 
-A small countdown-timer widget for traders — runs **1 min**, **15 min** and **1 hr** countdowns, handy when your broker's chart has no countdown-to-bar-close.
+A small countdown-timer widget for traders — runs **1 min**, **15 min** and
+**1 hr** countdowns **together at the same time**, each auto-looping, handy
+when your broker's chart has no countdown-to-bar-close.
 
 ## Features
-- One-tap presets: **1 MIN** / **15 MIN** / **1 HR**
-- Start / Pause / Reset controls
-- Progress ring + colour warnings (amber under 10s, red on finish)
-- Finish beep + vibration
-- Resumes a live timer if you close/refresh the tab
-- Installable PWA — runs fullscreen like a native app
+- All three timers (1 min / 15 min / 1 hr) run **simultaneously** and
+  **auto-loop**: on zero each flashes, beeps, vibrates and restarts itself
+- Per-timer progress bars with colour warnings (amber under 10s, red on zero)
+- PAUSE / RESET controls for all timers
+- Works standalone in a browser and inside the Android app (floating overlay
+  widget via the `FLOAT` button)
 
-## Run / install
+## Run in browser
 1. Start a static server from this folder, e.g. `python3 -m http.server 8000`
-2. Open `http://localhost:8000` in your phone/laptop browser
-3. On Android Chrome: menu → **Add to Home screen** — it installs like an app (icon appears in your app drawer, opens standalone)
+2. Open `http://localhost:8000` in your browser
 
-No build step needed — plain HTML/CSS/JS.
+## Customize
+Timer durations are the `secs` values in the `PRESETS` array in `app.js`.
+Edit `index.html` / `style.css` / `app.js` for look and logic — no build step.

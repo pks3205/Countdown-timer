@@ -11,35 +11,22 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="widget">
+  <div class="widget" id="widget">
     <header class="widget-header">
       <span class="dot" id="statusDot"></span>
       <h1>COUNTDOWN</h1>
+      <span class="badge" id="badge">AUTO</span>
+      <button class="floatbtn" id="floatBtn" title="Floating widget">FLOAT</button>
     </header>
 
-    <div class="ring-wrap">
-      <svg class="ring" viewBox="0 0 120 120">
-        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
-      </svg>
-      <div class="time-display">
-        <span id="time">00:00</span>
-        <small id="mode">READY</small>
-      </div>
-    </div>
-
-    <div class="presets">
-      <button class="preset" data-secs="60">1<span>MIN</span></button>
-      <button class="preset" data-secs="900">15<span>MIN</span></button>
-      <button class="preset" data-secs="3600">1<span>HR</span></button>
-    </div>
+    <div id="cards"></div>
 
     <div class="controls">
-      <button class="btn primary" id="startBtn">START</button>
+      <button class="btn primary" id="pauseBtn">PAUSE</button>
       <button class="btn" id="resetBtn">RESET</button>
     </div>
 
-    <p class="hint" id="hint">Pick a preset, hit START</p>
+    <p class="hint" id="hint">All timers running - auto loop</p>
   </div>
 
   <script src="app.js"></script>

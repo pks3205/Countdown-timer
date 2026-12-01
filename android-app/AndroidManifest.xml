@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.timerwidget">
 
+    <!-- floating always-on-top widget -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- keep the overlay service alive in the background -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
 
     <application
@@ -20,6 +25,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".OverlayService"
+            android:enabled="true"
+            android:exported="false" />
     </application>
 
 </manifest>
