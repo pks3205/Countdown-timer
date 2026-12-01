@@ -7,9 +7,9 @@ const FLOAT_BTN  = document.getElementById('floatBtn');
 const CARDS      = document.getElementById('cards');
 
 const PRESETS = [
-  { secs: 60,   label: '1 MIN'  },
-  { secs: 900,  label: '15 MIN' },
-  { secs: 3600, label: '1 HR'   }
+  { secs: 60,   label: '1 MIN',  short: '1M'  },
+  { secs: 900,  label: '15 MIN', short: '15M' },
+  { secs: 3600, label: '1 HR',   short: '1H'  }
 ];
 
 // is this widget running inside the Android floating overlay?
@@ -78,9 +78,10 @@ function buildCards() {
   timers.forEach(t => {
     const card = document.createElement('div');
     card.className = 'tcard';
+    const label = OVERLAY ? t.short : t.label;
     card.innerHTML =
       `<div class="trow">
-         <span class="tlabel">${t.label}</span>
+         <span class="tlabel">${label}</span>
          <span class="ttime" id="t-${t.secs}">${fmt(t.secs)}</span>
        </div>
        <div class="tbar"><div class="tfill" id="f-${t.secs}"></div></div>`;
