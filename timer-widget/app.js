@@ -28,17 +28,22 @@ if (OVERLAY) {
   document.getElementById('badge').style.display = 'none';
 }
 
-// ---- daily reset at 3:30 AM: all timers restart from full duration ----
+// ---- daily reset at 3:30 AM GMT+2: all timers restart from full duration ----
 const RESET_HOUR = 3, RESET_MIN = 30;
+const RESET_TZ_OFFSET_MIN = 120; // GMT+2
 let lastResetDay = null;
 function dailyResetCheck() {
-  const now = new Date();
-  const key = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+  const nowUtc = new Date();
+  // shift to GMT+2 for day key + reset target
+  const gmt2 = new Date(nowUtc.getTime() + RESET_TZ_OFFSET_MIN * 60000);
+  const key = gmt2.getFullYear() + '-' + (gmt2.getMonth() + 1) + '-' + gmt2.getDate();
   if (key === lastResetDay) return;
-  const resetAt = new Date(now);
-  resetAt.setHours(RESET_HOUR, RESET_MIN, 0, 0);
-  // reached/passed 3:30 AM today and not yet reset today
-  if (now.getTime() >= resetAt.getTime()) {
+  // 3:30 AM in GMT+2 today, converted back to real (UTC) instant
+  const resetAtGmt2 = new Date(nowUtc.getTime() + RESET_TZ_OFFSET_MIN * 60000);
+  resetAtGmt2.setHours(RESET_HOUR, RESET_MIN, 0, 0);
+  const resetAtReal = new Date(resetAtGmt2.getTime() - RESET_TZ_OFFSET_MIN * 60000);
+  // reached/passed 3:30 AM GMT+2 today and not yet reset today
+  if (nowUtc.getTime() >= resetAtReal.getTime()) {
     lastResetDay = key;
     timers.forEach(t => {
       t.remaining = t.secs;
@@ -47,7 +52,7 @@ function dailyResetCheck() {
     });
     beep();
     if ('vibrate' in navigator) navigator.vibrate([100, 50, 100]);
-    if (!OVERLAY) HINT.textContent = 'Reset at 3:30 AM - timers restarted';
+    if (!OVERLAY) HINT.textContent = 'Reset at 3:30 AM GMT+2 - timers restarted';
   }
 }
 setInterval(dailyResetCheck, 60000); // check every minute
@@ -216,23 +221,6 @@ FLOAT_BTN.addEventListener('click', () => {
     window.AndroidBridge.openOverlay();
   }
 });
-
-// close button inside the overlay
-if (OVERLAY) {
-  const closeBtn = document.createElement('button');
-  closeBtn.className = 'floatbtn close-overlay';
-  closeBtn.textContent = 'X';
-  closeBtn.title = 'Close floating widget';
-  closeBtn.style.borderColor = 'var(--danger)';
-  closeBtn.style.color = 'var(--danger)';
-  closeBtn.style.display = 'block';
-  document.getElementById('widget').appendChild(closeBtn);
-  closeBtn.addEventListener('click', () => {
-    if (typeof window.AndroidBridge !== 'undefined') {
-      window.AndroidBridge.closeOverlay();
-    }
-  });
-}
 
 // keep display accurate when backgrounded
 document.addEventListener('visibilitychange', () => { if (timers.some(t => t.running)) tick(); });

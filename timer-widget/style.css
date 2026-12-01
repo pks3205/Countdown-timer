@@ -184,7 +184,7 @@ body.overlay .floatbtn { display: none; }
   50% { border-color: var(--danger); }
 }
 
-/* ---- ultra-tiny overlay mode (floating widget: only timers, as small as possible) ---- */
+/* ---- ultra-tiny overlay mode (floating widget: only timers, transparent, movable) ---- */
 body.overlay {
   align-items: flex-start;
   background: transparent;
@@ -193,11 +193,12 @@ body.overlay {
 }
 body.overlay .widget {
   width: auto;
-  min-width: 80px;
-  border-radius: 8px;
-  padding: 3px 6px;
-  background: rgba(22, 27, 34, 0.92);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  min-width: 78px;
+  border-radius: 0;
+  padding: 2px 5px;
+  background: transparent;
+  box-shadow: none;
+  border: none;
 }
 body.overlay .widget-header { margin-bottom: 0; gap: 4px; }
 body.overlay .widget-header h1 { display: none; }
@@ -212,18 +213,18 @@ body.overlay .tcard {
 }
 body.overlay .tcard.warn { border: none; }
 body.overlay .trow { margin-bottom: 0; gap: 5px; }
-body.overlay .tlabel { font-size: 7px; color: var(--muted); letter-spacing: 0; }
-body.overlay .ttime { font-size: 11px; }
+body.overlay .tlabel {
+  font-size: 7px;
+  color: var(--muted);
+  letter-spacing: 0;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.85);
+}
+body.overlay .ttime {
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.85);
+}
 body.overlay .tbar { display: none; }
 body.overlay .controls { display: none; }
 body.overlay .hint { display: none; }
 body.overlay .dot { width: 5px; height: 5px; }
-body.overlay .close-overlay {
-  position: absolute;
-  top: 0px;
-  right: 1px;
-  padding: 0 3px;
-  font-size: 7px;
-  border-radius: 3px;
-  line-height: 1.3;
-}
