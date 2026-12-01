@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds TimerWidget.apk from this folder using a local Android toolchain.
-# Toolchain paths are configurable via env vars (defaults point to /tmp/android-build).
+# Builds CobraGoldTimer.apk (debug) and CobraGoldTimer-release.apk from this folder
+# using a local Android toolchain.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -18,46 +18,60 @@ rm -f "$WORK/res.zip"
 "$BT/aapt2" compile --dir "$HERE/res" -o "$WORK/res.zip"
 
 echo "==> 2/6 Link base APK (aapt2)"
-rm -f "$WORK/base.apk"
+rm -f "$WORK/base.apk" "$WORK/base-debug.apk"
 "$BT/aapt2" link \
     -I "$PLATFORM_ANDROID_JAR" \
     --manifest "$HERE/AndroidManifest.xml" \
-    -A "$HERE/assets" \
     -o "$WORK/base.apk" \
+    "$WORK/res.zip"
+# debug variant: inject android:debuggable=true
+"$BT/aapt2" link \
+    -I "$PLATFORM_ANDROID_JAR" \
+    --manifest "$HERE/AndroidManifest.xml" \
+    --debug-mode \
+    -o "$WORK/base-debug.apk" \
     "$WORK/res.zip"
 
 echo "==> 3/6 Compile Java (javac)"
 rm -rf "$WORK/classes"
 mkdir -p "$WORK/classes"
 "$JDK/bin/javac" -encoding UTF-8 -cp "$PLATFORM_ANDROID_JAR" -d "$WORK/classes" \
-    "$HERE"/src/com/timerwidget/*.java
+    "$HERE"/src/com/cobragold/timer/*.java
 
 echo "==> 4/6 Convert to dex (d8)"
 rm -f "$WORK/classes.dex"
 "$JDK/bin/java" -Xmx1g -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 \
     --output "$WORK" --lib "$PLATFORM_ANDROID_JAR" \
-    "$WORK"/classes/com/timerwidget/*.class
+    "$WORK"/classes/com/cobragold/timer/*.class
 
 echo "==> 5/6 Add dex + zipalign"
-rm -f "$WORK/unsigned.apk" "$WORK/aligned.apk"
-cp "$WORK/base.apk" "$WORK/unsigned.apk"
-( cd "$WORK" && zip -q -0 unsigned.apk classes.dex )
-"$BT/zipalign" -f 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
+# debug uses debuggable base, release uses normal base
+cp "$WORK/base-debug.apk" "$WORK/unsigned-debug.apk"
+cp "$WORK/base.apk" "$WORK/unsigned-release.apk"
+rm -f "$WORK/aligned-debug.apk" "$WORK/aligned-release.apk"
+( cd "$WORK" && zip -q -0 unsigned-debug.apk classes.dex && zip -q -0 unsigned-release.apk classes.dex )
+"$BT/zipalign" -f 4 "$WORK/unsigned-debug.apk" "$WORK/aligned-debug.apk"
+"$BT/zipalign" -f 4 "$WORK/unsigned-release.apk" "$WORK/aligned-release.apk"
 
 echo "==> 6/6 Sign (apksigner)"
 KS="$WORK/debug.keystore"
 if [ ! -f "$KS" ]; then
     "$JDK/bin/keytool" -genkeypair -v -keystore "$KS" \
-        -alias timerwidget -keyalg RSA -keysize 2048 -validity 10000 \
+        -alias cobragold -keyalg RSA -keysize 2048 -validity 10000 \
         -storepass android -keypass android \
-        -dname "CN=Timer Widget, OU=Dev, O=Dev, L=Dev, ST=Dev, C=IN"
+        -dname "CN=Cobra Gold Timer, OU=Dev, O=Dev, L=Dev, ST=Dev, C=IN"
 fi
+
+# debug APK: debuggable
 "$JDK/bin/java" -jar "$BT/lib/apksigner.jar" \
     sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-    --out "$OUT/TimerWidget.apk" "$WORK/aligned.apk"
+    --out "$OUT/CobraGoldTimer.apk" "$WORK/aligned-debug.apk"
 
+# release APK: not debuggable
 "$JDK/bin/java" -jar "$BT/lib/apksigner.jar" \
-    verify --print-certs "$OUT/TimerWidget.apk"
+    sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
+    --out "$OUT/CobraGoldTimer-release.apk" "$WORK/aligned-release.apk"
 
 echo ""
-echo "DONE: $OUT/TimerWidget.apk"
+echo "DONE:"
+ls -la "$OUT"/CobraGoldTimer*.apk

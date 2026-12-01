@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.timerwidget">
+    package="com.cobragold.timer">
 
     <!-- floating always-on-top widget -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- keep the overlay service alive in the background -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- haptic vibration -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- network for optional server-time sync -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- notify on candle events -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
 
     <application
         android:allowBackup="true"
         android:icon="@drawable/icon"
-        android:label="Timer Widget"
+        android:label="Cobra Gold Timer"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
 
@@ -25,6 +31,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="Settings" />
 
         <service
             android:name=".OverlayService"
