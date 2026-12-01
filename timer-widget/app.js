@@ -19,6 +19,15 @@ if (OVERLAY) document.body.classList.add('overlay');
 const INAPP = typeof window.AndroidBridge !== 'undefined';
 if (INAPP) document.body.classList.add('inapp');
 
+// overlay = ultra-small floating widget: keep only the timer rows
+if (OVERLAY) {
+  document.getElementById('widget').querySelector('.widget-header').style.display = 'none';
+  document.getElementById('pauseBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'none';
+  document.getElementById('hint').style.display = 'none';
+  document.getElementById('badge').style.display = 'none';
+}
+
 const timers = PRESETS.map(p => ({
   ...p,
   remaining: p.secs,
@@ -187,14 +196,13 @@ FLOAT_BTN.addEventListener('click', () => {
 // close button inside the overlay
 if (OVERLAY) {
   const closeBtn = document.createElement('button');
-  closeBtn.className = 'floatbtn';
+  closeBtn.className = 'floatbtn close-overlay';
   closeBtn.textContent = 'X';
   closeBtn.title = 'Close floating widget';
   closeBtn.style.borderColor = 'var(--danger)';
   closeBtn.style.color = 'var(--danger)';
   closeBtn.style.display = 'block';
-  closeBtn.style.marginLeft = 'auto';
-  document.querySelector('.widget-header').appendChild(closeBtn);
+  document.getElementById('widget').appendChild(closeBtn);
   closeBtn.addEventListener('click', () => {
     if (typeof window.AndroidBridge !== 'undefined') {
       window.AndroidBridge.closeOverlay();
