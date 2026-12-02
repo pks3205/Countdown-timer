@@ -22,6 +22,8 @@ with broker-server time synchronization and a floating always-on-top widget.
   that overlays Cobra Terminal, is draggable, supports minimize/close, adjustable
   opacity, size modes (small/medium/expanded), font-size adjustment, and remembers
   its last position.
+- **8 widget layouts** — Default, Horizontal, Compact, Cards, Circles, Big,
+  Minimal, Split. Selectable in Settings.
 - **Professional trading UI** — matte black, white text, green active timers,
   amber when under 10s, sync status in green/amber/red.
 - **Notifications** — optional 10s / 5s / closed alerts, independently
@@ -78,8 +80,9 @@ Open **SETTINGS** in the app:
   M1 / M15 / H1 candle close in the broker's time.
 - **SYNC NOW** → re-fetch server time (if a URL is configured) and recompute.
 - **FLOATING WIDGET** → open the draggable overlay over Cobra Terminal.
-- **SETTINGS** → change timezone, offset, auto-sync, widget size/opacity/font,
-  timer visibility, and notification preferences.
+- **SETTINGS** → change timezone, offset, auto-sync, widget size/layout/opacity/
+  font, widget position (left X / top Y, or drag), timer visibility, and
+  notification preferences.
 - **Sync status** — `ACTIVE` (verified), `ESTIMATED` (timezone-based), `MANUAL`
   (offset-calibrated), `SYNCING`, `ERROR`, `OFF`.
 

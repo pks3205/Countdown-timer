@@ -99,11 +99,25 @@ public class SettingsActivity extends Activity {
         root.addView(section("FLOATING WIDGET"));
         root.addView(spinnerLabel("SIZE", new String[]{"Small", "Medium", "Expanded"}, settings.getWidgetSize(),
                 v -> settings.setWidgetSize(v.toLowerCase())));
+        root.addView(spinnerLabel("LAYOUT", new String[]{"Default", "Horizontal", "Compact", "Cards",
+                "Circles", "Big", "Minimal", "Split"}, settings.getWidgetLayout(),
+                v -> settings.setWidgetLayout(v.toLowerCase())));
         root.addView(slider("OPACITY", settings.getWidgetOpacity(), 10, 100, v -> settings.setWidgetOpacity(v)));
         root.addView(slider("FONT SIZE", Math.round(settings.getFontScale() * 10), 5, 20, v -> {
             settings.setFontScale(v / 10.0f);
         }));
         root.addView(check("Haptic alert", settings.getHaptic(), v -> settings.setHaptic(v)));
+
+        // widget position (left / top pixels)
+        root.addView(section("WIDGET POSITION"));
+        root.addView(hint("X = left offset, Y = top offset. -1 = use drag position."));
+        root.addView(slider("LEFT (X)", Math.max(0, settings.getPosX()), 0, 3000, v -> settings.setPosX(v)));
+        root.addView(slider("TOP (Y)", Math.max(0, settings.getPosY()), 0, 3000, v -> settings.setPosY(v)));
+        root.addView(btn("RESET POSITION (use drag)", v -> {
+            settings.setPosX(-1);
+            settings.setPosY(-1);
+            Toast.makeText(this, "Position reset - drag the widget", Toast.LENGTH_SHORT).show();
+        }));
 
         // timer visibility
         root.addView(section("TIMER VISIBILITY"));

@@ -38,6 +38,16 @@ public class Settings {
     public String getWidgetSize()      { return sp.getString("widget_size", "small"); } // small|medium|expanded
     public void setWidgetSize(String v) { sp.edit().putString("widget_size", v).apply(); }
 
+    // widget layout style (7-8 options)
+    public String getWidgetLayout()      { return sp.getString("widget_layout", "default"); }
+    public void setWidgetLayout(String v) { sp.edit().putString("widget_layout", v).apply(); }
+
+    // explicit position controls (override drag position when set)
+    public int getPosX()      { return sp.getInt("widget_pos_x", -1); } // -1 = use drag position
+    public void setPosX(int v) { sp.edit().putInt("widget_pos_x", v).apply(); }
+    public int getPosY()      { return sp.getInt("widget_pos_y", -1); }
+    public void setPosY(int v) { sp.edit().putInt("widget_pos_y", v).apply(); }
+
     public int getWidgetOpacity()      { return sp.getInt("widget_opacity", 90); } // 10..100
     public void setWidgetOpacity(int v) { sp.edit().putInt("widget_opacity", v).apply(); }
 

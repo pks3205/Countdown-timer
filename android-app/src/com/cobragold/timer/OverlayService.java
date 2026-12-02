@@ -69,6 +69,15 @@ public class OverlayService extends Service {
         return START_STICKY; // restart if killed by system
     }
 
+    private int resolveX() {
+        int explicit = settings.getPosX();
+        return explicit >= 0 ? explicit : settings.getWidgetX();
+    }
+    private int resolveY() {
+        int explicit = settings.getPosY();
+        return explicit >= 0 ? explicit : settings.getWidgetY();
+    }
+
     private void showOverlay() {
         if (overlayRoot != null && windowManager != null) {
             try { windowManager.removeView(overlayRoot); } catch (Exception ignored) {}
@@ -109,8 +118,8 @@ public class OverlayService extends Service {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | Gravity.START;
-        params.x = settings.getWidgetX();
-        params.y = settings.getWidgetY();
+        params.x = resolveX();
+        params.y = resolveY();
 
         // drag anywhere
         overlayRoot.setOnTouchListener(new FrameLayout.OnTouchListener() {
@@ -193,8 +202,8 @@ public class OverlayService extends Service {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | Gravity.START;
-        params.x = settings.getWidgetX();
-        params.y = settings.getWidgetY();
+        params.x = resolveX();
+        params.y = resolveY();
 
         final WindowManager.LayoutParams p = params;
         overlayRoot.setOnTouchListener(new FrameLayout.OnTouchListener() {
